@@ -52,3 +52,39 @@ func TestHelloRequire(t *testing.T) {
 	fmt.Println("End program") // not excuted
 
 }
+
+//table test with subtest
+
+func TestHelloTables(t *testing.T) {
+	tests := []struct {
+		name     string
+		request  string
+		expected string
+	}{
+		{
+			name:     "testRohim",
+			request:  "rohim",
+			expected: "Hello rohim",
+		},
+		{
+			name:     "testKipor",
+			request:  "kipor",
+			expected: "Hello kipor",
+		},
+
+		{
+			name:     "testSulaiman",
+			request:  "sulaiman",
+			expected: "Hello sulaiman",
+		},
+	}
+
+	for _, test := range tests {
+
+		t.Run(test.name, func(t *testing.T) {
+			result := HelloWorld(test.request)
+			require.Equal(t, test.expected, result)
+		})
+
+	}
+}
