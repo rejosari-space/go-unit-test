@@ -1,0 +1,27 @@
+# Binaries for the current project
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Binaries for other platforms
+bin/
+
+# Test binaries
+*_test
+
+# Go module cache and build artifacts
+.cache/
+go.mod.sum
+go.sum
+vendor/
+pkg/
+
+# IDE-specific files
+.idea/
+.vscode/
+
+# Editor backup files
+*~
+*.bak
+*.swp

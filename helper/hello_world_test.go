@@ -3,6 +3,9 @@ package helper
 import (
 	"fmt"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestHelloWorld(t *testing.T) {
@@ -29,4 +32,23 @@ func TestHelloMartin(t *testing.T) {
 		fmt.Println("End program") // not excuted
 
 	}
+}
+
+//asertion vs require
+
+func TestHelloAsertion(t *testing.T) {
+	result := HelloWorld("rohim")
+
+	assert.Equal(t, "Hello rohmah", result, "Result must be 'Hello rohmah'")
+
+	fmt.Println("End program") //excuted
+
+}
+func TestHelloRequire(t *testing.T) {
+	result := HelloWorld("kipor")
+
+	require.Equal(t, "Hello kipor", result, "Result must be 'Hello kipor'")
+
+	fmt.Println("End program") // not excuted
+
 }
